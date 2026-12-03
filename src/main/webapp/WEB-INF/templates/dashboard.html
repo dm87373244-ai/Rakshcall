@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .container {
+            width: 400px;
+            margin: 30px auto;
+            text-align: center;
+        }
+
+        a {
+            display: block;
+            margin: 12px;
+            padding: 10px;
+            border: 1px solid black;
+            text-decoration: none;
+            color: black;
+        }
+
+        a:hover {
+            background-color: #eeeeee;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Student Dashboard</h2>
+
+    <h3>
+        Welcome,
+        <span th:text="${studentName}">Student</span>!
+    </h3>
+
+    <a th:href="@{/club/list}">View All Clubs</a>
+
+    <a th:href="@{/club/add}">Add New Club</a>
+
+    <a th:href="@{/membership/join}">Join Clubs</a>
+
+    <a th:href="@{/membership/my-clubs}">My Clubs</a>
+
+    <a th:href="@{/student/list}">View Students</a>
+
+    <a th:href="@{/student/register}">Register Student</a>
+
+    <a th:href="@{/auth/logout}">Logout</a>
+
+</div>
+
+</body>
+</html>

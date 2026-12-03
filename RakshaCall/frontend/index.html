@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RakshaCall / ScamShield — Real-Time AI Voice & Scam Defense</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">🛡️</div>
+      <div>
+        <h1>RakshaCall <span class="tag">ScamShield v1.0</span></h1>
+        <p class="subtitle">Real-Time AI Voice-Clone &amp; Digital Arrest Defense Engine</p>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <div id="wsStatus" class="status-pill status-connecting">
+        <span class="dot"></span>
+        <span id="wsStatusText">Connecting...</span>
+      </div>
+      <label class="toggle-pill" title="Play audible alert chime when CRITICAL threat detected">
+        <input type="checkbox" id="soundToggle" checked />
+        <span>Alert Chime</span>
+      </label>
+      <button id="resetBtn" class="btn btn-ghost">Reset Call</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- LEFT: LIVE CALL SHIELD -->
+    <section class="panel main-panel">
+      <div class="panel-header">
+        <div>
+          <h2>Active Call Shield</h2>
+          <p class="muted">Caller: <strong id="callerLabel">Unknown Caller (+91-98XXXXXX12)</strong></p>
+        </div>
+        <div id="threatBadge" class="threat-badge threat-safe">SAFE</div>
+      </div>
+
+      <!-- CONTROL DECK -->
+      <div class="controls-bar">
+        <button id="micBtn" class="btn btn-primary">
+          <span id="micBtnIcon">🎙️</span>
+          <span id="micBtnText">Start Live Mic Shield</span>
+        </button>
+        <button id="synthProbeBtn" class="btn btn-secondary">
+          🤖 Inject Synthetic Voice Probe
+        </button>
+      </div>
+
+      <!-- STAGE DEMO SCENARIOS -->
+      <div class="scenarios-box">
+        <div class="section-label">1-Click Real-Time Stage Demo Scenarios (Streams Audio + Transcript over WebSocket)</div>
+        <div class="scenario-grid">
+          <button class="scenario-btn" data-scenario="safe_bank">
+            <span class="sc-dot safe"></span> Safe Bank Verification
+          </button>
+          <button class="scenario-btn" data-scenario="digital_arrest">
+            <span class="sc-dot danger"></span> Digital Arrest (CBI / TRAI)
+          </button>
+          <button class="scenario-btn" data-scenario="ai_relative">
+            <span class="sc-dot danger"></span> AI Cloned Relative UPI
+          </button>
+          <button class="scenario-btn" data-scenario="kyc_anydesk">
+            <span class="sc-dot warn"></span> KYC / AnyDesk OTP Scam
+          </button>
+        </div>
+      </div>
+
+      <!-- METRICS & SPECTRUM -->
+      <div class="telemetry-grid">
+        <div class="card gauge-card">
+          <div class="card-title">Overall Scam Risk</div>
+          <div class="gauge-wrap">
+            <svg viewBox="0 0 180 110" class="gauge-svg">
+              <path d="M 20 95 A 70 70 0 0 1 160 95" class="gauge-track" />
+              <path id="gaugeArc" d="M 20 95 A 70 70 0 0 1 160 95" class="gauge-fill" />
+            </svg>
+            <div class="gauge-value">
+              <span id="overallRiskVal">0</span><small>%</small>
+            </div>
+          </div>
+          <div class="sub-metrics">
+            <div>NLP Intent: <strong id="nlpScoreVal">0%</strong></div>
+            <div>AI Voice Clone: <strong id="synthScoreVal">0%</strong></div>
+          </div>
+        </div>
+
+        <div class="card spectrum-card">
+          <div class="card-title-row">
+            <span class="card-title">Live Acoustic DSP &amp; Vocoder Spectrum (NumPy FFT)</span>
+            <span id="speechIndicator" class="mini-pill">IDLE</span>
+          </div>
+          <canvas id="spectrumCanvas" width="520" height="125"></canvas>
+          <div class="dsp-stats">
+            <div><span>Energy</span><strong id="rmsVal">-80 dB</strong></div>
+            <div><span>Spectral Flatness</span><strong id="flatnessVal">0.00</strong></div>
+            <div><span>Pitch Stability</span><strong id="pitchVal">0.00</strong></div>
+            <div><span>HF Cutoff (&gt;4kHz)</span><strong id="hfVal">0.00</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACTIONABLE BANNER -->
+      <div id="recommendationBanner" class="banner banner-safe">
+        <div class="banner-content">
+          <strong id="bannerTitle">Shield Active — Monitoring Stream</strong>
+          <p id="bannerText">Call behavior and voice signature appear normal.</p>
+        </div>
+        <button id="killCallBtn" class="btn btn-danger hidden">⛔ Terminate Scam Call</button>
+      </div>
+
+      <!-- RED FLAGS & TRANSCRIPT -->
+      <div class="card transcript-card">
+        <div class="card-title-row">
+          <span class="card-title">Live Transcript &amp; Threat Highlights</span>
+          <div id="redFlagsContainer" class="flags-row"></div>
+        </div>
+        <div id="transcriptBox" class="transcript-box">
+          <span class="placeholder">Waiting for live speech, synthetic probe, or stage scenario...</span>
+        </div>
+
+        <form id="manualForm" class="manual-input-row">
+          <input
+            id="manualInput"
+            type="text"
+            placeholder="Type any Hinglish/English phrase to test live (e.g. 'CBI se bol raha hu, OTP batao turant')..."
+            autocomplete="off"
+          />
+          <button type="submit" class="btn btn-secondary">Stream Text</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- RIGHT: FAMILY GUARDIAN & SOC FEED -->
+    <aside class="panel guardian-panel">
+      <div class="panel-header">
+        <div>
+          <h2>Guardian &amp; SOC Feed</h2>
+          <p class="muted">Real-time WebSocket alert stream for family / bank desk</p>
+        </div>
+        <span id="guardianStatus" class="mini-pill mini-live">ARMED</span>
+      </div>
+
+      <div class="guardian-controls">
+        <div class="guardian-stat">
+          <span>Alerts Triggered</span>
+          <strong id="alertCount">0</strong>
+        </div>
+        <div class="guardian-stat">
+          <span>Auto-Lock UPI</span>
+          <strong id="upiLockState">STANDBY</strong>
+        </div>
+      </div>
+
+      <div id="guardianFeed" class="guardian-feed">
+        <div class="empty-feed">
+          No active threats yet. When any call crosses <strong>HIGH / CRITICAL</strong> risk,
+          live forensic alerts appear here in under 1 second.
+        </div>
+      </div>
+
+      <div class="pitch-box">
+        <div class="section-label">Why RakshaCall Wins (Architecture)</div>
+        <ul>
+          <li><strong>Zero-Cloud Edge Latency:</strong> Runs acoustic FFT + NLP locally via WebSockets (&lt;25ms/frame).</li>
+          <li><strong>Multilingual Bharat Context:</strong> Catches Hinglish + English Digital Arrest, TRAI, FedEx &amp; UPI scams.</li>
+          <li><strong>Dual-Layer Defense:</strong> Fuses vocoder DSP signals with coercion intent + Guardian escalation.</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

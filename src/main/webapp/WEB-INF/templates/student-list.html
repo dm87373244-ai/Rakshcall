@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Student List</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #eeeeee;
+        }
+
+        a {
+            margin-right: 8px;
+        }
+
+        .link {
+            display: inline-block;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Student List</h2>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Course</th>
+        <th>Year of Study</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="student : ${students}">
+        <td th:text="${student.studentId}"></td>
+        <td th:text="${student.studentName}"></td>
+        <td th:text="${student.email}"></td>
+        <td th:text="${student.course}"></td>
+        <td th:text="${student.yearOfStudy}"></td>
+
+        <td>
+            <a th:href="@{/student/edit(id=${student.studentId})}">
+                Edit
+            </a>
+
+            <a th:href="@{/student/delete(id=${student.studentId})}"
+               onclick="return confirm('Are you sure you want to delete this student?')">
+                Delete
+            </a>
+        </td>
+    </tr>
+
+    <tr th:if="${#lists.isEmpty(students)}">
+        <td colspan="6">No students found.</td>
+    </tr>
+    </tbody>
+</table>
+
+<a class="link" th:href="@{/student/register}">
+    Register New Student
+</a>
+
+<br>
+
+<a class="link" th:href="@{/student/dashboard}">
+    Back to Dashboard
+</a>
+
+</body>
+</html>

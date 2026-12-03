@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Login</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        form {
+            width: 300px;
+            margin: 30px auto;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+
+        p, .register {
+            text-align: center;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Student Login</h2>
+
+<p class="error"
+   th:if="${error != null}"
+   th:text="${error}">
+</p>
+
+<form th:action="@{/auth/login}" method="post">
+
+    <label>Email:</label>
+    <input type="email"
+           name="email"
+           placeholder="Enter your email"
+           required>
+
+    <label>Password:</label>
+    <input type="password"
+           name="password"
+           placeholder="Enter your password"
+           required>
+
+    <button type="submit">Login</button>
+
+</form>
+
+<p class="register">
+    New student?
+    <a th:href="@{/student/register}">Register here</a>
+</p>
+
+</body>
+</html>

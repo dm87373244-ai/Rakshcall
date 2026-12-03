@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>My Clubs</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #eeeeee;
+        }
+
+        button {
+            padding: 8px 12px;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>My Clubs</h2>
+
+<!-- Joined Clubs -->
+<table>
+    <thead>
+    <tr>
+        <th>Club ID</th>
+        <th>Club Name</th>
+        <th>Category</th>
+        <th>Faculty Coordinator</th>
+        <th>Description</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="club : ${clubs}">
+        <td th:text="${club.clubId}"></td>
+        <td th:text="${club.clubName}"></td>
+        <td th:text="${club.category}"></td>
+        <td th:text="${club.facultyCoordinator}"></td>
+        <td th:text="${club.description}"></td>
+        <td>
+            <form th:action="@{/membership/leave}" method="post"
+                  onsubmit="return confirm('Are you sure you want to leave this club?')">
+                <input type="hidden" name="clubId" th:value="${club.clubId}">
+                <button type="submit" style="color: red; cursor: pointer; background: none; border: none; padding: 0; text-decoration: underline;">Leave</button>
+            </form>
+        </td>
+    </tr>
+
+    <tr th:if="${#sets.isEmpty(clubs)}">
+        <td colspan="6">You have not joined any clubs yet.</td>
+    </tr>
+    </tbody>
+</table>
+
+<br>
+
+<!-- Join More Clubs -->
+<a th:href="@{/membership/join}">Join More Clubs</a>
+
+<br>
+
+<a th:href="@{/student/dashboard}">Back to Dashboard</a>
+
+</body>
+</html>

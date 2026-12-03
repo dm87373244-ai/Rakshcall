@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Club Form</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        form {
+            width: 300px;
+            margin: auto;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 6px;
+            margin-top: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .error {
+            color: red;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2 th:text="${club != null ? 'Edit Club' : 'Add Club'}">
+    Add Club
+</h2>
+
+<p class="error"
+   th:if="${error != null}"
+   th:text="${error}">
+</p>
+
+<form th:action="${club != null} ? @{/club/update} : @{/club/add}"
+      method="post">
+
+    <input type="hidden"
+           name="clubId"
+           th:if="${club != null}"
+           th:value="${club.clubId}">
+
+    <label>Club Name:</label>
+    <input type="text"
+           name="clubName"
+           th:value="${club != null ? club.clubName : ''}"
+           required>
+
+    <label>Category:</label>
+    <select name="category" required>
+        <option value="">Select Category</option>
+        <option value="Technical" th:selected="${club != null and club.category == 'Technical'}">Technical</option>
+        <option value="Sports" th:selected="${club != null and club.category == 'Sports'}">Sports</option>
+        <option value="Cultural" th:selected="${club != null and club.category == 'Cultural'}">Cultural</option>
+        <option value="Literary" th:selected="${club != null and club.category == 'Literary'}">Literary</option>
+        <option value="Other" th:selected="${club != null and club.category == 'Other'}">Other</option>
+    </select>
+
+    <label>Faculty Coordinator:</label>
+    <input type="text"
+           name="facultyCoordinator"
+           th:value="${club != null ? club.facultyCoordinator : ''}"
+           required>
+
+    <label>Maximum Members:</label>
+    <input type="number"
+           name="maximumMembers"
+           th:value="${club != null ? club.maximumMembers : ''}"
+           min="1"
+           required>
+
+    <label>Description:</label>
+    <textarea name="description"
+              rows="3"
+              th:text="${club != null ? club.description : ''}"></textarea>
+
+    <button type="submit"
+            th:text="${club != null ? 'Update Club' : 'Add Club'}">
+        Add Club
+    </button>
+
+</form>
+
+<a th:href="@{/club/list}">View Clubs</a>
+<a th:href="@{/student/dashboard}">Back to Dashboard</a>
+
+</body>
+</html>

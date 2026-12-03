@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Registration</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        form {
+            width: 300px;
+            margin: 20px auto;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+
+        p {
+            text-align: center;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Student Registration</h2>
+
+<p class="error"
+   th:if="${error != null}"
+   th:text="${error}">
+</p>
+
+<form th:action="@{/student/register}" method="post">
+
+    <label>Student Name:</label>
+    <input type="text"
+           name="studentName"
+           placeholder="Enter your name"
+           required>
+
+    <label>Email:</label>
+    <input type="email"
+           name="email"
+           placeholder="Enter your email"
+           required>
+
+    <label>Password:</label>
+    <input type="password"
+           name="password"
+           placeholder="Enter password"
+           required>
+
+    <label>Course:</label>
+    <input type="text"
+           name="course"
+           placeholder="Enter your course"
+           required>
+
+    <label>Year of Study:</label>
+    <select name="yearOfStudy" required>
+        <option value="">Select Year</option>
+        <option value="1">First Year</option>
+        <option value="2">Second Year</option>
+        <option value="3">Third Year</option>
+        <option value="4">Fourth Year</option>
+    </select>
+
+    <button type="submit">Register</button>
+
+</form>
+
+<p>
+    Already registered?
+    <a th:href="@{/auth/login}">Login here</a>
+</p>
+
+</body>
+</html>

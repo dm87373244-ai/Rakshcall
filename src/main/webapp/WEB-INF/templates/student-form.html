@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Form</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        form {
+            width: 300px;
+            margin: 20px auto;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .error {
+            color: red;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Edit Student</h2>
+
+<p class="error"
+   th:if="${error != null}"
+   th:text="${error}">
+</p>
+
+<form th:action="@{/student/update}" method="post">
+
+    <input type="hidden"
+           name="studentId"
+           th:value="${student.studentId}">
+
+    <label>Student Name:</label>
+    <input type="text"
+           name="studentName"
+           th:value="${student.studentName}"
+           required>
+
+    <label>Email:</label>
+    <input type="email"
+           name="email"
+           th:value="${student.email}"
+           required>
+
+    <label>Password:</label>
+    <input type="password"
+           name="password"
+           placeholder="Leave blank to keep current password">
+
+    <label>Course:</label>
+    <input type="text"
+           name="course"
+           th:value="${student.course}"
+           required>
+
+    <label>Year of Study:</label>
+    <select name="yearOfStudy" required>
+        <option value="1"
+                th:selected="${student.yearOfStudy == 1}">
+            First Year
+        </option>
+
+        <option value="2"
+                th:selected="${student.yearOfStudy == 2}">
+            Second Year
+        </option>
+
+        <option value="3"
+                th:selected="${student.yearOfStudy == 3}">
+            Third Year
+        </option>
+
+        <option value="4"
+                th:selected="${student.yearOfStudy == 4}">
+            Fourth Year
+        </option>
+    </select>
+
+    <button type="submit">Update Student</button>
+
+</form>
+
+<a th:href="@{/student/list}">Back to Student List</a>
+
+</body>
+</html>

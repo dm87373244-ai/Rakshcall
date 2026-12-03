@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Club List</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #eeeeee;
+        }
+
+        a {
+            margin-right: 8px;
+        }
+
+        .add-link {
+            display: inline-block;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Club List</h2>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Club Name</th>
+        <th>Category</th>
+        <th>Faculty Coordinator</th>
+        <th>Maximum Members</th>
+        <th>Description</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="club : ${clubs}">
+        <td th:text="${club.clubId}"></td>
+        <td th:text="${club.clubName}"></td>
+        <td th:text="${club.category}"></td>
+        <td th:text="${club.facultyCoordinator}"></td>
+        <td th:text="${club.maximumMembers}"></td>
+        <td th:text="${club.description}"></td>
+
+        <td>
+            <a th:href="@{/club/edit(id=${club.clubId})}">
+                Edit
+            </a>
+
+            <a th:href="@{/club/delete(id=${club.clubId})}"
+               onclick="return confirm('Are you sure you want to delete this club?')">
+                Delete
+            </a>
+        </td>
+    </tr>
+
+    <tr th:if="${#lists.isEmpty(clubs)}">
+        <td colspan="7">No clubs available.</td>
+    </tr>
+    </tbody>
+</table>
+
+<a class="add-link" th:href="@{/club/add}">Add New Club</a>
+<br>
+<a class="add-link" th:href="@{/student/dashboard}">
+    Back to Dashboard
+</a>
+
+</body>
+</html>

@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Membership Review</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #eeeeee;
+        }
+
+        button {
+            padding: 5px 10px;
+            margin: 3px;
+            cursor: pointer;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Membership Review</h2>
+
+<table>
+    <thead>
+    <tr>
+        <th>Student Name</th>
+        <th>Email</th>
+        <th>Club Name</th>
+        <th>Action</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="membership : ${memberships}">
+        <td th:text="${membership.student.studentName}"></td>
+        <td th:text="${membership.student.email}"></td>
+        <td th:text="${membership.club.clubName}"></td>
+
+        <td>
+            <form th:action="@{/membership/review}" method="post">
+                <input type="hidden"
+                       name="studentId"
+                       th:value="${membership.student.studentId}">
+
+                <input type="hidden"
+                       name="clubId"
+                       th:value="${membership.club.clubId}">
+
+                <button type="submit"
+                        name="action"
+                        value="approve">
+                    Approve
+                </button>
+
+                <button type="submit"
+                        name="action"
+                        value="reject">
+                    Reject
+                </button>
+            </form>
+        </td>
+    </tr>
+
+    <tr th:if="${#lists.isEmpty(memberships)}">
+        <td colspan="4">No membership requests available.</td>
+    </tr>
+    </tbody>
+</table>
+
+<a th:href="@{/student/dashboard}">Back to Dashboard</a>
+
+</body>
+</html>

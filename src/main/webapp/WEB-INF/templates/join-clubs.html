@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Join Clubs</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #eeeeee;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .error {
+            color: red;
+            text-align: center;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+
+        a {
+            margin-right: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Join Clubs</h2>
+
+<p class="error"
+   th:if="${error != null}"
+   th:text="${error}">
+</p>
+
+<form th:action="@{/membership/join}" method="post">
+
+    <table>
+        <thead>
+        <tr>
+            <th>Select</th>
+            <th>Club Name</th>
+            <th>Category</th>
+            <th>Faculty Coordinator</th>
+            <th>Maximum Members</th>
+            <th>Description</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="club : ${clubs}">
+            <td class="center">
+                <span th:if="${joinedClubIds != null and joinedClubIds.contains(club.clubId)}" style="color: green; font-weight: bold;">Joined</span>
+                <input th:unless="${joinedClubIds != null and joinedClubIds.contains(club.clubId)}"
+                       type="checkbox"
+                       name="clubIds"
+                       th:value="${club.clubId}">
+            </td>
+            <td th:text="${club.clubName}"></td>
+            <td th:text="${club.category}"></td>
+            <td th:text="${club.facultyCoordinator}"></td>
+            <td th:text="${club.maximumMembers}"></td>
+            <td th:text="${club.description}"></td>
+        </tr>
+
+        <tr th:if="${#lists.isEmpty(clubs)}">
+            <td colspan="6">No clubs available.</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div class="center">
+        <button type="submit">Join Selected Clubs</button>
+    </div>
+
+</form>
+
+<br>
+<a th:href="@{/membership/my-clubs}">My Clubs</a>
+<a th:href="@{/student/dashboard}">Back to Dashboard</a>
+
+</body>
+</html>
